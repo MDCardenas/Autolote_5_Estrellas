@@ -1,0 +1,230 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import FilterSidebar from '../components/FilterSidebar.astro';
+
+const catalogo = [
+    {
+    id: 'c1',
+    marca: 'Ford',
+    modelo: 'Explorer',
+    price: 400000,
+    originalPrice: 450000,
+    detallesTecnicos: 'Año 2023',
+    image: 'https://acroadtrip.blob.core.windows.net/catalogo-imagenes/xl/RT_V_de7daf8f6e73416fb09219adea2866f9.jpg',
+    rating: 4.8,
+    reviews: 234,
+    badge: 'Liquidación',
+    inStock: true
+  },
+  {
+    id: 'c2',
+    marca: 'Toyota',
+    modelo: 'Collora',
+    price: 350000,
+    originalPrice: 380000,
+    detallesTecnicos: 'Año 2023',
+    image: 'https://www.diariomotor.com/imagenes/2021/09/toyota-corolla-hibrido-oferta-septiembre-2021-exterior-01.jpg?class=XL',
+    rating: 5,
+    reviews: 678,
+    badge: 'Liquidación',
+    inStock: true
+  },
+  {
+    id: 'c3',
+    marca: 'Toyota',
+    modelo: 'Hilux',
+    price: 1050000,
+    originalPrice: 1100000,
+    detallesTecnicos: 'Año 2023',
+    image: 'https://crediq.com/hn/wp-content/uploads/sites/4/2023/05/IMG-20230504-WA0052.jpg',
+    rating: 4.7,
+    reviews: 456,
+    badge: 'Liquidación',
+    inStock: true
+  },
+  {
+    id: 'c4',
+    marca: 'Tesla',
+    modelo: 'CyberTruck',
+    price: 1000000,
+    originalPrice: 1500000,
+    detallesTecnicos: 'Año 2023',
+    image: 'https://hips.hearstapps.com/mtg-prod/67a2770e2906d20008bad29f/1-2025-tesla-cybertruck-front-view.jpg?w=768&width=768&q=75&format=webp',
+    rating: 4.8,
+    reviews: 345,
+    badge: 'Liquidación',
+    inStock: true
+  },
+  {
+    id: 'c5',
+    marca: 'Mazda',
+    modelo: 'BT-50',
+    price: 800000,
+    originalPrice: 918879,
+    detallesTecnicos: 'Año 2023',
+    image: 'https://mazdaguatemala.com/images/bt-50-2021/bt-2.webp',
+    rating: 4.8,
+    reviews: 234,
+    badge: 'Liquidación',
+    inStock: true
+  },
+  {
+    id: 'c6',
+    marca: 'Hyundai',
+    modelo: 'Tucson',
+    price: 200000,
+    originalPrice: 285000,
+    detallesTecnicos: 'Año 2023',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxNf5MfUhkomDfaNKl06qNfzVQhn1D4yp6Gg&s',
+    rating: 4.9,
+    reviews: 145,
+    badge: 'Liquidación',
+    inStock: true
+  },
+  {
+    id: 'c7',
+    marca: 'BMX',
+    modelo: 'X5',
+    price: 9527172,
+    originalPrice: 9924138,
+    detallesTecnicos: 'Año 2023',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFYC6fAw56316Di_W3z9J-blcGfAKPKu-aYw&s',
+    rating: 4.9,
+    reviews: 145,
+    badge: 'Liquidación',
+    inStock: true
+  },
+  {
+    id: 'c8',
+    marca: 'Ferrari',
+    modelo: 'F40',
+    price: 20000000,
+    originalPrice: 23817996,
+    detallesTecnicos: 'Año 2023',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/1989_Ferrari_F40_SCD_24.jpg/1280px-1989_Ferrari_F40_SCD_24.jpg',
+    rating: 4.9,
+    reviews: 145,
+    badge: 'Liquidación',
+    inStock: true
+  },
+  {
+    id: 'c9',
+    marca: 'Ford',
+    modelo: 'Focus',
+    price: 10995,
+    detallesTecnicos: 'Año 2023',
+    image: 'https://www.gpas-cache.ford.com/guid/29371633-b4a0-34df-9354-15d0de1468f6.png',
+    rating: 5,
+    reviews: 234,
+    badge: 'Best Seller',
+    inStock: true
+  },
+  {
+    id: 'c10',
+    marca: 'Ford',
+    modelo: 'Ranger',
+    price: 87950,
+    detallesTecnicos: 'Año 2023',
+    image: 'https://hips.hearstapps.com/hmg-prod/images/2024-ford-ranger-lariat-205-66fd5b789dc1a.jpg?crop=1xw:1xh;center,top',
+    rating: 4.9,
+    reviews: 678,
+    badge: 'Hot Deal',
+    inStock: true
+  },
+  {
+    id: 'c11',
+    marca: 'Ford',
+    modelo: 'Explorer',
+    price: 400585,
+    detallesTecnicos: 'Año 2023',
+    image: 'https://acroadtrip.blob.core.windows.net/catalogo-imagenes/xl/RT_V_de7daf8f6e73416fb09219adea2866f9.jpg',
+    rating: 4.7,
+    reviews: 456,
+    badge: 'Sale',
+    inStock: true
+  },
+  {
+    id: 'c12',
+    marca: 'Mustang',
+    modelo: 'GT',
+    price: 1000000,
+    detallesTecnicos: 'Año 2023',
+    image: 'https://di-uploads-pod41.dealerinspire.com/sunriseford/uploads/2023/10/2024-Ford-Mustang-GT-1.jpg',
+    rating: 4.8,
+    reviews: 345,
+    badge: 'Sale',
+    inStock: true
+  },
+  {
+    id: 'c13',
+    marca: 'Nissan',
+    modelo: 'GTR',
+    price: 2590868,
+    detallesTecnicos: 'Año 2023',
+    image: 'https://hips.hearstapps.com/hmg-prod/images/lc2-6634-666c7f8abb2b3.jpg?crop=1.00xw:0.846xh;0,0.116xh&resize=1200:*  ',
+    rating: 4.8,
+    reviews: 234,
+    badge: 'Sale',
+    inStock: true
+  },
+  {
+    id: 'c14',
+    marca: 'Ford',
+    modelo: 'Raptor',
+    price: 1775763,
+    detallesTecnicos: 'Año 2023',
+    image: 'https://www.dimasaford.com/wp-content/uploads/Ford_Ranger_Raptor_offroad.jpg',
+    rating: 4.9,
+    reviews: 145,
+    badge: 'Hot Deal',
+    inStock: true
+  },
+  {
+    id: 'c15',
+    marca: 'Toyota',
+    modelo: 'Supra',
+    price: 2064226,
+    detallesTecnicos: 'Año 2023',
+    image: 'https://claveyscorner.com/wp-content/uploads/2020/01/2020-Toyota-Supra-Driving-Front-1.jpg',
+    rating: 4.9,
+    reviews: 456,
+    badge: 'Sale',
+    inStock: true
+  },
+  {
+    id: 'c16',
+    marca: 'Nissan',
+    modelo: 'Versa',
+    price: 661611,
+    detallesTecnicos: 'Año 2023',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/7/76/2020_Nissan_Versa_SV_1.6L%2C_front_2.29.20.jpg',
+    rating: 4.8,
+    reviews: 345,
+    badge: 'Hot Deal',
+    inStock: true
+  }
+];
+---
+
+<BaseLayout title="Products - BuildMart">
+  <div class="container mx-auto px-4 py-8">
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-2 text-sm mb-8 animate-fade-in">
+      <a href="/" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400">Inicio</a>
+      <span class="text-gray-400">/</span>
+      <span class="text-gray-900 dark:text-white font-semibold">Productos</span>
+    </nav>
+        <section>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 deals-grid">
+        {catalogo.map((product, i) => (
+            <ProductCard {...product} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+      </div>
+    </div>
+  </div>
+</BaseLayout>
